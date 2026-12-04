@@ -1,309 +1,139 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es-AR">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MR_Dev</title>
-    <link rel="stylesheet" href="./css/style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-    href="https://fonts.googleapis.com/css2?family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&display=swap"
-    rel="stylesheet"
-    />
-    <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-    />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portafolio de Máximo Retamoso, Programador de Sistemas en Concordia, Entre Ríos. Proyectos de desarrollo web, Java y Python.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Máximo Retamoso · Programador de Sistemas">
+    <meta property="og:description" content="Proyectos de desarrollo web y software.">
+    <meta property="og:url" content="https://maxiretamoso.github.io/Portafolio/">
+    <link rel="canonical" href="https://maxiretamoso.github.io/Portafolio/">
+    <link rel="icon" type="image/png" href="./images/mr.png">
+    <link rel="stylesheet" href="./css/style.css">
+    <title>Máximo Retamoso · Programador de Sistemas</title>
+    <script src="./js/script.js" defer></script>
   </head>
-
-  <body>
-    <div id="loader">
-      <div class="spinner"></div>
-      <div class="loader-text">MR_Dev</div>
-    </div>
-
-    <!-- Puntos de navegación verticales -->
-    <div class="nav-dots">
-      <div class="nav-dot" data-section="Acerca de mi" data-target="#acerca"></div>
-      <div class="nav-dot" data-section="Proyectos" data-target="#proyectos"></div>
-      <div class="nav-dot" data-section="GitHub" data-target="#GitHub"></div>
-      <div class="nav-dot" data-section="Skills" data-target="#skills"></div>
-      <div class="nav-dot" data-section="Contacto" data-target="#contacto"></div>
-    </div>
-
-    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
-      <div class="container-fluid">
-        <a class="imglogo" href="javascript:void(0)"
-          ><img src="./images/img1.jpg" alt="maxiImagen"
-        /></a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNavDropdown"
-          aria-controls="navbarNavDropdown"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
+  <body id="inicio">
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="#inicio" aria-label="Máximo Retamoso, inicio">MR<span>.</span></a>
+        <nav aria-label="Navegación principal">
+          <a href="#proyectos">Proyectos</a>
+          <a href="#formacion">Formación</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <button class="theme-button" id="tema" type="button" aria-label="Modo oscuro" aria-pressed="false" hidden>
+          <span class="theme-icon" aria-hidden="true"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbarNavDropdown">
-          <ul class="navbar-nav me-auto">
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="#acerca">Acerca de mi</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link active" href="#proyectos">Proyectos</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link active" href="#GitHub">GitHub</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link active" href="#skills">Skills</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link active" href="#contacto">Contacto</a>
-            </li>
-          </ul>
-          <div class="mode-switch-container text-center my-4">
-            <div class="switch-wrapper">
-              <!-- From Uiverse.io by Galahhad --> 
-              <label class="theme-switch">
-                <input type="checkbox" class="theme-switch__checkbox" id="darkModeToggle">
-                <div class="theme-switch__container">
-                  <div class="theme-switch__clouds"></div>
-                  <div class="theme-switch__stars-container">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none">
-                      <path fill-rule="evenodd" clip-rule="evenodd" d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545ZM0 36.3545C1.11136 36.2995 2.05513 35.8503 2.83131 35.0069C3.6075 34.1635 3.99559 33.1642 3.99559 32C3.99559 33.1642 4.38368 34.1635 5.15987 35.0069C5.93605 35.8503 6.87982 36.2903 8 36.3545C7.26792 36.3911 6.59757 36.602 5.98015 37.0053C5.37155 37.3995 4.88644 37.9312 4.52481 38.5913C4.172 39.2513 3.99559 39.9572 3.99559 40.7273C3.99559 39.563 3.6075 38.5546 2.83131 37.7112C2.05513 36.8587 1.11136 36.4095 0 36.3545ZM56.8313 24.0069C56.0551 24.8503 55.1114 25.2995 54 25.3545C55.1114 25.4095 56.0551 25.8587 56.8313 26.7112C57.6075 27.5546 57.9956 28.563 57.9956 29.7273C57.9956 28.9572 58.172 28.2513 58.5248 27.5913C58.8864 26.9312 59.3716 26.3995 59.9802 26.0053C60.5976 25.602 61.2679 25.3911 62 25.3545C60.8798 25.2903 59.9361 24.8503 59.1599 24.0069C58.3837 23.1635 57.9956 22.1642 57.9956 21C57.9956 22.1642 57.6075 23.1635 56.8313 24.0069ZM81 25.3545C82.1114 25.2995 83.0551 24.8503 83.8313 24.0069C84.6075 23.1635 84.9956 22.1642 84.9956 21C84.9956 22.1642 85.3837 23.1635 86.1599 24.0069C86.9361 24.8503 87.8798 25.2903 89 25.3545C88.2679 25.3911 87.5976 25.602 86.9802 26.0053C86.3716 26.3995 85.8864 26.9312 85.5248 27.5913C85.172 28.2513 84.9956 28.9572 84.9956 29.7273C84.9956 28.563 84.6075 27.5546 83.8313 26.7112C83.0551 25.8587 82.1114 25.4095 81 25.3545ZM136 36.3545C137.111 36.2995 138.055 35.8503 138.831 35.0069C139.607 34.1635 139.996 33.1642 139.996 32C139.996 33.1642 140.384 34.1635 141.16 35.0069C141.936 35.8503 142.88 36.2903 144 36.3545C143.268 36.3911 142.598 36.602 141.98 37.0053C141.372 37.3995 140.886 37.9312 140.525 38.5913C140.172 39.2513 139.996 39.9572 139.996 40.7273C139.996 39.563 139.607 38.5546 138.831 37.7112C138.055 36.8587 137.111 36.4095 136 36.3545ZM101.831 49.0069C101.055 49.8503 100.111 50.2995 99 50.3545C100.111 50.4095 101.055 50.8587 101.831 51.7112C102.607 52.5546 102.996 53.563 102.996 54.7273C102.996 53.9572 103.172 53.2513 103.525 52.5913C103.886 51.9312 104.372 51.3995 104.98 51.0053C105.598 50.602 106.268 50.3911 107 50.3545C105.88 50.2903 104.936 49.8503 104.16 49.0069C103.384 48.1635 102.996 47.1642 102.996 46C102.996 47.1642 102.607 48.1635 101.831 49.0069Z" fill="currentColor"></path>
-                    </svg>
-                  </div>
-                  <div class="theme-switch__circle-container">
-                    <div class="theme-switch__sun-moon-container">
-                      <div class="theme-switch__moon">
-                        <div class="theme-switch__spot"></div>
-                        <div class="theme-switch__spot"></div>
-                        <div class="theme-switch__spot"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </label>
-            </div>
-          </div>
-        </div>
       </div>
-    </nav>
+    </header>
 
-    <main>
-      <section id="acerca" class="descripcion py-5" data-aos="zoom-in">
-        <p class="descripcion">Acerca de mi</p>
-          <p class="descripcion-text">
-            Soy Maximo Felipe Retamoso Trotta, tengo 20 años.
-          </p>
-          <p class="descripcion-text">
-            Nací en Córdoba el 24 de junio de 2005 y actualmente vivo en
-            Concordia, Entre Ríos.
-          </p>
-          <p class="descripcion-text">
-            Me encuentro cursando el segundo año de la carrera Licenciatura en
-            Sistemas en la Universidad Nacional de Entre Ríos (UNER-FCAD).
-          </p>
-          <p class="descripcion-text">
-          Tambien me encuentro terminando un curso de Diseño web en la Universidad Tecnologica Nacional (UTN).
-          </p> 
-        </div>
-    </section>
-
-    <section id="proyectos" class="descripcion py-5" >
-      <p class="descripcion">Proyectos</p>
-      <div class="proyectos-carousel">
-        <div class="carousel-container">
-          <div class="carousel-track">
-            <!-- Tarjeta 1 -->
-            <div class="project-card active">
-              <div class="project-icon">🚌</div>
-              <h3 class="project-title">Sistema de Viajes</h3>
-              <p class="project-description">Sistema de gestión para viajes con colectivos y minibuses, ciudades y viajes programados</p>
-              <div class="project-tech">
-                <span class="tech-tag">Java</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/maxiretamoso/P2_Taller" target="_blank" class="project-link">Código</a>
-              </div>
-            </div>
-
-            <!-- Tarjeta 2 -->
-            <div class="project-card">
-              <div class="project-icon">🌳</div>
-              <h3 class="project-title">Estructuras de Datos</h3>
-              <p class="project-description">Trabajo con árboles binarios, colas de prioridad, Array y Heap utilizando distintos métodos de modificacion</p>
-              <div class="project-tech">
-                <span class="tech-tag">Python</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/maxiretamoso/EDD_TP/tree/main/TP_4" target="_blank" class="project-link">Código</a>
-              </div>
-            </div>
-
-            <!-- Tarjeta 3-->
-            <div class="project-card">
-              <div class="project-icon">💻</div>
-              <h3 class="project-title">Maquetación Web</h3>
-              <p class="project-description">Desarrollo web a partir de una maqueta utilizando boostrap y realizando un dieño responsivo</p>
-              <div class="project-tech">
-                <span class="tech-tag">HTML</span>
-                <span class="tech-tag">CSS</span>
-                <span class="tech-tag">Boostrap</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/maxiretamoso/DW_TP" target="_blank" class="project-link">Código</a>
-                <a href="https://maxiretamoso.github.io/DW_TP/" target="_blank" class="project-link">Pagina</a>
-              </div>
-            </div>
+    <main id="contenido" tabindex="-1">
+      <section class="hero wrap" aria-labelledby="nombre">
+        <div>
+          <p class="role">Programador de Sistemas</p>
+          <h1 id="nombre">Máximo<br>Retamoso<span>.</span></h1>
+          <p class="intro">Estudio la Licenciatura en Sistemas en la UNER. Desarrollo aplicaciones web y me interesa cómo se conectan la interfaz, la API y la base de datos.</p>
+          <div class="actions">
+            <a class="button" href="#proyectos">Ver proyectos <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="https://github.com/maxiretamoso">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        
-        <!-- Controles del carrusel -->
-        <div class="carousel-controls">
-          <button class="carousel-btn prev-btn" onclick="prevSlide()">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-              <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
-            </svg>
-          </button>
-          <div class="carousel-indicators">
-            <span class="indicator active" onclick="goToSlide(0)"></span>
-            <span class="indicator" onclick="goToSlide(1)"></span>
-            <span class="indicator" onclick="goToSlide(2)"></span>
-          </div>
-          <button class="carousel-btn next-btn" onclick="nextSlide()">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-              <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </section>
+        <figure class="portrait">
+          <img src="./images/img1.jpg" width="651" height="619" alt="Retrato de Máximo Retamoso" fetchpriority="high">
+          <figcaption>Concordia, Entre Ríos</figcaption>
+        </figure>
+      </section>
 
-    <section id="GitHub" class="descripcion py-5" data-username="maxiretamoso">
-      <p class="descripcion">GitHub</p>
-      <div class="git-container">
-        <div class="git-stats">
-          <div class="stat-card">
-            <div class="stat-icon">📊</div>
-            <div class="stat-number" id="totalRepos">-</div>
-            <div class="stat-label">Repositorios</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon">⭐</div>
-            <div class="stat-number" id="totalStars">-</div>
-            <div class="stat-label">Estrellas</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon">🍴</div>
-            <div class="stat-number" id="totalForks">-</div>
-            <div class="stat-label">Forks</div>
-          </div>
+      <section class="section wrap" id="proyectos" aria-labelledby="titulo-proyectos">
+        <div class="section-heading">
+          <h2 id="titulo-proyectos">Proyectos</h2>
         </div>
+        <article class="featured">
+          <div class="featured-body">
+            <p class="category">Programación IV · UNER</p>
+            <h3>Gestión de Incidencias Municipales</h3>
+            <p>Aplicación web para registrar, asignar y resolver incidencias. Incluye permisos por rol, historial y reportes en PDF.</p>
+            <ul class="stack" aria-label="Tecnologías">
+              <li>JavaScript</li><li>Express</li><li>PostgreSQL</li><li>Bootstrap</li>
+            </ul>
+            <div class="actions">
+              <a class="button button-light" href="https://gestion-incidencias-municipales.vercel.app/">Abrir demo <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/maxiretamoso/TFI_P4/tree/demo-vercel">Código <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <img class="project-image" src="./images/incidencias-dashboard.png" width="1320" height="840" loading="lazy" alt="Panel de incidencias con resumen por estado, prioridad y área">
+        </article>
 
-        <div class="recent-repos">
-          <h3 class="repos-title descripcion">Repositorios</h3>
-          <div class="proyectos-carousel github-carousel">
-            <div class="carousel-container">
-              <div class="carousel-track" id="githubCarouselTrack">
+        <div class="project-grid">
+          <article class="project">
+            <p class="category">Java</p>
+            <h3>Sistema de Viajes</h3>
+            <p>Aplicación de consola para administrar vehículos, destinos y viajes programados.</p>
+            <a class="text-link" href="https://github.com/maxiretamoso/P2_Taller">Ver código <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project">
+            <p class="category">Python</p>
+            <h3>Estructuras de datos</h3>
+            <p>Implementaciones de árboles binarios, colas de prioridad y heaps.</p>
+            <a class="text-link" href="https://github.com/maxiretamoso/EDD_TP/tree/main/TP_4">Ver código <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project">
+            <p class="category">HTML · CSS · Bootstrap</p>
+            <h3>Maquetación web</h3>
+            <p>Sitio adaptable a partir de una maqueta para el curso de Diseño Web.</p>
+            <div class="actions">
+              <a class="text-link" href="https://maxiretamoso.github.io/DW_TP/">Ver sitio <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/maxiretamoso/DW_TP">Código <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap" id="formacion" aria-labelledby="titulo-formacion">
+        <div class="section-heading"><h2 id="titulo-formacion">Formación</h2></div>
+        <div class="formation-grid">
+          <div>
+            <dl class="education">
+              <div>
+                <dt>Licenciatura en Sistemas</dt>
+                <dd>Universidad Nacional de Entre Ríos · En curso desde 2023</dd>
               </div>
-            </div>
-            <div class="carousel-controls">
-              <button class="carousel-btn prev-btn github-prev" onclick="prevGithubSlide()">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                  <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
-                </svg>
-              </button>
-              <div class="carousel-indicators" id="githubIndicators"></div>
-              <button class="carousel-btn next-btn github-next" onclick="nextGithubSlide()">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                  <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
-                </svg>
-              </button>
-            </div>
+              <div>
+                <dt>Programador de Sistemas</dt>
+                <dd>Universidad Nacional de Entre Ríos · 2023–2026</dd>
+              </div>
+              <div>
+                <dt>Diseño Web</dt>
+                <dd>Curso en la Universidad Tecnológica Nacional</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="skills">
+            <h3>Conocimientos</h3>
+            <dl>
+              <div><dt>Web</dt><dd>HTML, CSS, JavaScript, React, Bootstrap</dd></div>
+              <div><dt>Backend y datos</dt><dd>Node.js, Express, APIs REST, SQL y PostgreSQL</dd></div>
+              <div><dt>Programación</dt><dd>Java, Python y patrones de diseño</dd></div>
+            </dl>
           </div>
         </div>
+      </section>
+    </main>
 
-        <div class="languages-usage">
-          <h3 class="repos-title descripcion">Lenguajes utilizados</h3>
-          <div id="languagesGrid" class="languages-grid">
-            <div class="loading-repos">Cargando lenguajes...</div>
-          </div>
+    <footer id="contacto" class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <h2>Contacto</h2>
+          <a class="email" href="mailto:maxiretamosotrotta@gmail.com">maxiretamosotrotta@gmail.com</a>
         </div>
-      </div>
-    </section>    
-
-    <section id="skills" class="descripcion py-5">
-      <div class="container">
-        <p class="descripcion">Skills</p>
-        <p class="descripcion-text">
-          Poseo sólidos conocimientos en programación y desarrollo de software, dominando conceptos de programación orientada a objetos en Java y Python, incluyendo manejo de clases, constructores, herencia, interfaces, excepciones, hilos y multihilos. Manejo estructuras de datos y algoritmos, incluyendo listas, arrays, pilas, colas, colas de prioridad, heaps, árboles, árboles de búsqueda, grafos, diccionarios y mapeos.
-        </p>
-        <p class="descripcion-text">
-          En desarrollo web, trabajo con HTML, CSS y JavaScript, aplicando la estructura correcta de documentos, etiquetas y elementos, uso de formularios, tablas, listas, enlaces e imágenes. En CSS, manejo selectores, unidades de medida, posicionamiento, diseño responsive, animaciones y transiciones, complementando con Bootstrap para interfaces modernas y adaptables. En JavaScript, manejo variables, ciclos, funciones, arrays, objetos, integrando librerías para mejorar la funcionalidad.
-        </p>
-        <p class="descripcion-text">
-          Puedo modelar soluciones eficientes y aplicar buenas prácticas de programación y diseño de software, integrando diferentes tecnologías para desarrollar proyectos completos con lógica sólida y código mantenible.
-        </p>
-      </div>
-    </section>
-
-    <footer id="contacto" class="py-3 bg-gray-100">
-      <div class="container d-flex flex-column align-items-center gap-4">
-        <p class="footer">Podés contactarme mediante</p>
-        
-        <!-- Redes Sociales -->
-        <div class="d-flex gap-3 mb-4">
-          <a href="https://github.com/maxiretamoso" target="_blank">
-            <div class="footer-button github">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" fill="white">
-                <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"/>
-              </svg>
-              <span>GitHub</span>
-            </div>
-          </a>
-
-          <a href="https://www.linkedin.com/in/maximoretamoso" target="_blank">
-            <div class="footer-button linkedin">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="white">
-                <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.9 0 54.1 0 24.6 24.3 0 53.79 0 83.5 0 107.6 24.3 107.6 54.1 107.6 83.9 83.5 108.1 53.79 108.1zM447.9 448h-92.68V302.4c0-34.7-.7-79.4-48.4-79.4-48.4 0-55.8 37.7-55.8 76.7V448h-92.7V148.9h89V196h1.3c12.4-23.5 42.6-48.4 87.7-48.4 93.8 0 111 61.7 111 141.9V448z"/>
-              </svg>
-              <span>Linkedin</span>
-            </div>
-          </a>
-
-          <a href="mailto:maxiretamosotrotta@gmail.com" target="_blank">
-            <div class="footer-button email">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white">
-                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/>
-              </svg>
-              <span>Correo</span>
-            </div>
-          </a>
-
-          <a href="https://discord.com/users/maxiretamoso" target="_blank">
-            <div class="footer-button discord">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" fill="white">
-                <path d="M524.531,69.836a1.5,1.5,0,0,0-.764-.7A485.065,485.065,0,0,0,404.081,32.03a1.816,1.816,0,0,0-1.923.91,337.461,337.461,0,0,0-14.9,30.6,447.848,447.848,0,0,0-134.426,0,309.541,309.541,0,0,0-15.135-30.6,1.89,1.89,0,0,0-1.924-.91A483.689,483.689,0,0,0,116.085,69.137a1.712,1.712,0,0,0-.788.676C39.068,183.651,18.186,294.69,28.43,404.354a2.016,2.016,0,0,0,.765,1.375A487.666,487.666,0,0,0,176.02,479.918a1.9,1.9,0,0,0,2.063-.676A348.2,348.2,0,0,0,208.12,430.4a1.86,1.86,0,0,0-1.019-2.588,321.2,321.2,0,0,1-45.868-21.853,1.885,1.885,0,0,1-.185-3.126c3.082-2.309,6.166-4.711,9.109-7.137a1.819,1.819,0,0,1,1.9-.256c96.229,43.917,200.41,43.917,295.5,0a1.812,1.812,0,0,1,1.924.233c2.944,2.426,6.027,4.851,9.132,7.16a1.884,1.884,0,0,1-.162,3.126,301.407,301.407,0,0,1-45.89,21.83,1.875,1.875,0,0,0-1,2.611,391.055,391.055,0,0,0,30.014,48.815,1.864,1.864,0,0,0,2.063.7A486.048,486.048,0,0,0,610.7,405.729a1.882,1.882,0,0,0,.765-1.352C623.729,277.594,590.933,167.465,524.531,69.836ZM222.491,337.58c-28.972,0-52.844-26.587-52.844-59.239S193.3,219.1,222.491,219.1c29.665,0,53.306,26.82,52.843,59.239C275.334,311,251.673,337.58,222.491,337.58Zm195.38,0c-28.971,0-52.843-26.587-52.843-59.239S388.683,219.1,417.871,219.1c29.667,0,53.307,26.82,52.844,59.239C470.715,311,447.053,337.58,417.871,337.58Z"/>
-              </svg>
-              <span>Discord</span>
-            </div>
-          </a>
-        </div>
+        <ul>
+          <li><a class="text-link" href="https://github.com/maxiretamoso">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a class="text-link" href="https://www.linkedin.com/in/maximoretamoso">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        </ul>
       </div>
     </footer>
-    </main>
-    <!-- Botón volver al inicio -->
-    <button class="back-to-top-btn" aria-label="Volver arriba">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-        <path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.59 5.58L20 12l-8-8-8 8z"/>
-      </svg>
-    </button>
-    <script src="./js/script.js"></script>
   </body>
 </html>
