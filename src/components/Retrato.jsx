@@ -17,11 +17,11 @@ function centrar(evento) {
   marco.style.removeProperty("--inclinacion-y");
 }
 
-export default function Retrato() {
+export default function Retrato({ alt }) {
   return (
     <div className="portrait-stage" onPointerMove={inclinar} onPointerLeave={centrar}>
       <figure className="portrait">
-        <img src="./images/img1.jpg" width="651" height="619" alt="Retrato de Máximo Retamoso" fetchPriority="high" />
+        <img src="./images/img1.jpg" width="651" height="619" alt={alt} fetchPriority="high" />
       </figure>
     </div>
   );

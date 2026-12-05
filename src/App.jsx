@@ -1,7 +1,58 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Retrato from "./components/Retrato.jsx";
 import Tema from "./components/Tema.jsx";
-import { enlaces, formacion, conocimientos } from "./contenido.js";
+import { enlaces, idiomas } from "./contenido.js";
+
+const claveIdioma = "portafolio-idioma";
+let desplazamiento;
+
+function permiteMovimiento() {
+  return window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+}
+
+function desplazarHasta(seccion) {
+  desplazamiento?.abort();
+  if (!permiteMovimiento()) {
+    seccion.scrollIntoView({ behavior: "instant" });
+    return;
+  }
+
+  const origen = window.scrollY;
+  const margen = Number.parseFloat(getComputedStyle(seccion).scrollMarginTop) || 0;
+  const altura = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  const destino = Math.min(altura, Math.max(0, origen + seccion.getBoundingClientRect().top - margen));
+  if (Math.abs(destino - origen) < 1) return;
+
+  desplazamiento = new AbortController();
+  const control = desplazamiento;
+  for (const evento of ["wheel", "touchstart", "keydown", "popstate"]) {
+    window.addEventListener(evento, () => control.abort(), { passive: true, signal: control.signal });
+  }
+
+  const inicio = performance.now();
+  function avanzar(ahora) {
+    if (control.signal.aborted) return;
+    const avance = Math.min((ahora - inicio) / 440, 1);
+    const curva = avance * avance * (3 - 2 * avance);
+    window.scrollTo({ top: origen + (destino - origen) * curva, behavior: "instant" });
+    if (avance < 1) requestAnimationFrame(avanzar);
+    else control.abort();
+  }
+  requestAnimationFrame(avanzar);
+}
+
+function navegarASeccion(evento) {
+  if (evento.button !== 0 || evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
+
+  const destino = evento.currentTarget.hash;
+  const seccion = document.getElementById(destino.slice(1));
+  if (!seccion) return;
+
+  evento.preventDefault();
+  if (window.location.hash !== destino) history.pushState(null, "", destino);
+  if (destino !== "#inicio") seccion.querySelector("h2")?.focus({ preventScroll: true });
+  desplazarHasta(seccion);
+}
 
 function Flecha({ children = "↗" }) {
   return <span className="arrow" aria-hidden="true">{children}</span>;
@@ -17,40 +68,73 @@ function EnlaceExterno({ href, children, red }) {
   </a>;
 }
 
-function Encabezado() {
+function Encabezado({ textos, idioma, cambiarIdioma, listo }) {
   return (
     <header className="site-header">
       <div className="wrap header-inner">
-        <a className="wordmark" href="#inicio" aria-label="Máximo Retamoso, inicio"><span aria-hidden="true" /></a>
-        <nav aria-label="Navegación principal">
-          <a href="#proyectos">Proyectos</a>
-          <a href="#formacion">Formación</a>
-          <a href="#contacto">Contacto</a>
+        <a className="wordmark" href="#inicio" aria-label={textos.inicio} onClick={navegarASeccion}><span aria-hidden="true" /></a>
+        <nav aria-label={textos.navegacion}>
+          <a href="#proyectos" onClick={navegarASeccion}>{textos.proyectos}</a>
+          <a href="#formacion" onClick={navegarASeccion}>{textos.formacion}</a>
+          <a href="#contacto" onClick={navegarASeccion}>{textos.contacto}</a>
         </nav>
-        <Tema />
+        <div className="header-controls" hidden={!listo}>
+          <button className="language-button" type="button" aria-label={textos.cambiarIdioma}
+            title={textos.cambiarIdioma} data-language={idioma} onClick={cambiarIdioma}>
+            <span aria-hidden="true">ES</span><span aria-hidden="true">EN</span>
+          </button>
+          <Tema titulo={textos.modoOscuro} />
+        </div>
       </div>
     </header>
   );
 }
 
-function Presentacion() {
+function Presentacion({ textos }) {
   return (
     <section className="hero wrap" aria-labelledby="nombre">
       <div className="hero-copy">
-        <p className="role">Desarrollador<span aria-hidden="true">_</span></p>
+        <p className="role">dev_</p>
         <h1 id="nombre">Máximo<br />Retamoso</h1>
-        <p className="intro">Soy estudiante avanzado de la Licenciatura en Sistemas en la Universidad Nacional de Entre Ríos y me interesa el desarrollo de software. Acá podés ver mis proyectos.</p>
+        <div className="intro">
+          <p><span className="intro-bracket" aria-hidden="true">&lt;</span>{textos.presentacion[0]}</p>
+          <p>{textos.presentacion[1]}</p>
+          <p>{textos.presentacion[2]}<span className="intro-bracket" aria-hidden="true">&gt;</span></p>
+        </div>
         <div className="actions">
-          <a className="button" href="#proyectos">Ver proyectos <Flecha>↓</Flecha></a>
+          <a className="button" href="#proyectos" onClick={navegarASeccion}>{textos.verProyectos} <Flecha>↓</Flecha></a>
           <EnlaceExterno href={enlaces.github} red="github">GitHub</EnlaceExterno>
         </div>
       </div>
-      <Retrato />
+      <Retrato alt={textos.retrato} />
     </section>
   );
 }
 
-function Proyectos() {
+function ProyectoDestacado({ proyecto, textos, captura, tecnologias, demo, codigo }) {
+  return (
+    <article className="featured">
+      <div className="featured-body">
+        <p className="category">{proyecto.categoria}</p>
+        <h3>{proyecto.nombre}</h3>
+        <p>{proyecto.descripcion}</p>
+        <ul className="stack" aria-label={textos.tecnologias}>
+          {tecnologias.map((tecnologia) => <li key={tecnologia}>{tecnologia}</li>)}
+        </ul>
+        <div className="actions">
+          <a className="button button-light" href={demo}>{textos.abrirDemo} <Flecha /></a>
+          <EnlaceExterno href={codigo}>{textos.codigoFuente}</EnlaceExterno>
+        </div>
+      </div>
+      <div className="project-image-frame">
+        <img className="project-image" src={captura} width="1320" height="840"
+          loading="lazy" decoding="async" alt={proyecto.captura} />
+      </div>
+    </article>
+  );
+}
+
+function Proyectos({ textos }) {
   const seccion = useRef(null);
   useEffect(() => {
     if (!window.IntersectionObserver || !window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
@@ -65,59 +149,35 @@ function Proyectos() {
   }, []);
   return (
     <section className="section wrap" id="proyectos" aria-labelledby="titulo-proyectos" ref={seccion}>
-      <div className="section-heading"><h2 id="titulo-proyectos">Proyectos</h2></div>
-      <article className="featured">
-        <div className="featured-body">
-          <p className="category">Programación IV · UNER</p>
-          <h3>Gestión de Incidencias Municipales</h3>
-          <p>Aplicación web para registrar, asignar y resolver incidencias. Incluye permisos por rol, historial y reportes en PDF.</p>
-          <ul className="stack" aria-label="Tecnologías">
-            {["JavaScript", "Express", "PostgreSQL", "Bootstrap"].map((tecnologia) => <li key={tecnologia}>{tecnologia}</li>)}
-          </ul>
-          <div className="actions">
-            <a className="button button-light" href={enlaces.gim}>Abrir demo <Flecha /></a>
-            <EnlaceExterno href={enlaces.codigoGim}>Código</EnlaceExterno>
-          </div>
-        </div>
-        <div className="project-image-frame">
-          <img className="project-image" src="./images/incidencias-dashboard.png"
-            width="1320" height="840" fetchPriority="low" decoding="async"
-            alt="Panel de incidencias con resumen por estado, prioridad y área" />
-        </div>
-      </article>
-      <article className="project">
-        <p className="category">Java · Spring Boot · PostgreSQL</p>
-        <h3>Rutas S.A.</h3>
-        <p>Cartelera pública de viajes y gestión privada de recorridos, vehículos y choferes.</p>
-        <div className="actions">
-          <EnlaceExterno href={enlaces.rutas}>Abrir demo</EnlaceExterno>
-          <EnlaceExterno href={enlaces.codigoRutas}>Código</EnlaceExterno>
-        </div>
-      </article>
+      <div className="section-heading"><h2 id="titulo-proyectos" tabIndex={-1}>{textos.proyectos}</h2></div>
+      <ProyectoDestacado proyecto={textos.gim} textos={textos} captura="./images/incidencias-dashboard.png"
+        tecnologias={["JavaScript", "Express", "PostgreSQL", "Bootstrap"]} demo={enlaces.gim} codigo={enlaces.codigoGim} />
+      <ProyectoDestacado proyecto={textos.rutas} textos={textos} captura="./images/rutas-cartelera.png"
+        tecnologias={["Java", "Spring Boot", "PostgreSQL", "React"]} demo={enlaces.rutas} codigo={enlaces.codigoRutas} />
       <article className="project">
         <p className="category">Python</p>
-        <h3>Estructuras de datos</h3>
-        <p>Implementaciones de árboles binarios, colas de prioridad y heaps.</p>
-        <EnlaceExterno href={enlaces.codigoEstructuras}>Ver código</EnlaceExterno>
+        <h3>{textos.estructuras.nombre}</h3>
+        <p>{textos.estructuras.descripcion}</p>
+        <EnlaceExterno href={enlaces.codigoEstructuras}>{textos.verCodigo}</EnlaceExterno>
       </article>
     </section>
   );
 }
 
-function Formacion() {
+function Formacion({ textos }) {
   return (
     <section className="section wrap" id="formacion" aria-labelledby="titulo-formacion">
-      <div className="section-heading"><h2 id="titulo-formacion">Formación</h2></div>
+      <div className="section-heading"><h2 id="titulo-formacion" tabIndex={-1}>{textos.formacion}</h2></div>
       <div className="formation-grid">
         <dl className="education">
-          {formacion.map(([titulo, descripcion]) => (
+          {textos.estudios.map(([titulo, descripcion]) => (
             <div key={titulo}><dt>{titulo}</dt><dd>{descripcion}</dd></div>
           ))}
         </dl>
         <div className="skills">
-          <h3>Conocimientos</h3>
+          <h3>{textos.conocimientos}</h3>
           <dl>
-            {conocimientos.map(([area, detalle]) => (
+            {textos.habilidades.map(([area, detalle]) => (
               <div key={area}><dt>{area}</dt><dd>{detalle}</dd></div>
             ))}
           </dl>
@@ -127,19 +187,18 @@ function Formacion() {
   );
 }
 
-function Contacto() {
+function Contacto({ textos }) {
   return (
     <footer id="contacto" className="site-footer">
       <div className="wrap footer-inner">
         <div>
-          <h2>Contacto</h2>
+          <h2 tabIndex={-1}>{textos.contacto}</h2>
           <div className="contact-details">
             <a href={`mailto:${enlaces.correo}`}>{enlaces.correo}</a>
             <a href={`tel:${enlaces.telefono}`}>{enlaces.telefonoVisible}</a>
           </div>
         </div>
         <ul>
-          <li><EnlaceExterno href={enlaces.github} red="github">GitHub</EnlaceExterno></li>
           <li><EnlaceExterno href={enlaces.linkedin} red="linkedin">LinkedIn</EnlaceExterno></li>
         </ul>
       </div>
@@ -148,16 +207,50 @@ function Contacto() {
 }
 
 export default function App() {
+  const [idioma, setIdioma] = useState("es");
+  const [listo, setListo] = useState(false);
+  const textos = idiomas[idioma];
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(claveIdioma) === "en") setIdioma("en");
+    } catch {
+      // El español sigue disponible si el navegador bloquea el almacenamiento.
+    }
+    setListo(true);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = textos.codigo;
+    document.title = textos.titulo;
+  }, [textos]);
+
+  function cambiarIdioma() {
+    const siguiente = idioma === "es" ? "en" : "es";
+    setIdioma(siguiente);
+    if (permiteMovimiento()) {
+      document.getElementById("contenido")?.animate?.([{ opacity: 0.8 }, { opacity: 1 }], {
+        duration: 240,
+        easing: "ease-out",
+      });
+    }
+    try {
+      localStorage.setItem(claveIdioma, siguiente);
+    } catch {
+      // El idioma sigue activo durante esta visita.
+    }
+  }
+
   return (
     <>
-      <a className="skip-link" href="#contenido">Ir al contenido</a>
-      <Encabezado />
+      <a className="skip-link" href="#contenido">{textos.saltar}</a>
+      <Encabezado textos={textos} idioma={idioma} cambiarIdioma={cambiarIdioma} listo={listo} />
       <main id="contenido" tabIndex={-1}>
-        <Presentacion />
-        <Proyectos />
-        <Formacion />
+        <Presentacion textos={textos} />
+        <Proyectos textos={textos} />
+        <Formacion textos={textos} />
       </main>
-      <Contacto />
+      <Contacto textos={textos} />
     </>
   );
 }
