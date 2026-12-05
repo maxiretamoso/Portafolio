@@ -79,10 +79,10 @@ function Encabezado({ textos, idioma, cambiarIdioma, listo }) {
           <a href="#contacto" onClick={navegarASeccion}>{textos.contacto}</a>
         </nav>
         <div className="header-controls" hidden={!listo}>
-          <button className="language-button" type="button" aria-label={textos.cambiarIdioma}
-            title={textos.cambiarIdioma} data-language={idioma} onClick={cambiarIdioma}>
-            <span aria-hidden="true">ES</span><span aria-hidden="true">EN</span>
-          </button>
+          <div className="language-switch" role="group" aria-label={textos.selectorIdioma} data-language={idioma}>
+            <button type="button" aria-label={textos.cambiarEspanol} aria-pressed={idioma === "es"} onClick={() => cambiarIdioma("es")}>ES</button>
+            <button type="button" aria-label={textos.cambiarIngles} aria-pressed={idioma === "en"} onClick={() => cambiarIdioma("en")}>EN</button>
+          </div>
           <Tema titulo={textos.modoOscuro} />
         </div>
       </div>
@@ -225,12 +225,15 @@ export default function App() {
     document.title = textos.titulo;
   }, [textos]);
 
-  function cambiarIdioma() {
-    const siguiente = idioma === "es" ? "en" : "es";
+  function cambiarIdioma(siguiente) {
+    if (siguiente === idioma) return;
     setIdioma(siguiente);
     if (permiteMovimiento()) {
-      document.getElementById("contenido")?.animate?.([{ opacity: 0.8 }, { opacity: 1 }], {
-        duration: 240,
+      document.getElementById("contenido")?.animate?.([
+        { opacity: 0.88, transform: "translateY(3px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ], {
+        duration: 260,
         easing: "ease-out",
       });
     }
