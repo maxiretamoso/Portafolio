@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 const clave = "portafolio-tema";
 
-export default function Tema() {
+export default function Tema({ titulo }) {
   const [oscuro, setOscuro] = useState(null);
 
   useEffect(() => {
@@ -28,7 +28,7 @@ export default function Tema() {
   }
 
   return (
-    <button className="theme-button" id="tema" type="button" aria-label="Modo oscuro"
+    <button className="theme-button" id="tema" type="button" aria-label={titulo} title={titulo}
       aria-pressed={oscuro === true} hidden={oscuro === null} onClick={cambiarTema}>
       <span className="theme-icon" aria-hidden="true" />
     </button>

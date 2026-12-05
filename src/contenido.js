@@ -11,15 +11,107 @@ export const enlaces = {
   codigoEstructuras: "https://github.com/maxiretamoso/EDD_TP/tree/main/TP_4",
 };
 
-export const formacion = [
-  ["Licenciatura en Sistemas", "Universidad Nacional de Entre Ríos · En curso desde 2023"],
-  ["Programador de Sistemas", "Título intermedio · Universidad Nacional de Entre Ríos · 2023–2026"],
-  ["Diseño Web", "Curso en la Universidad Tecnológica Nacional"],
-  ["Bachiller en Ciencias Sociales y Humanidades", "Instituto San José Adoratrices · 2017–2022"],
-];
-
-export const conocimientos = [
-  ["Web", "HTML, CSS, JavaScript, React, Bootstrap"],
-  ["Backend y datos", "Node.js, Express, APIs REST, SQL y PostgreSQL"],
-  ["Programación", "Java, Python y patrones de diseño"],
-];
+export const idiomas = {
+  es: {
+    codigo: "es-AR",
+    titulo: "Máximo Retamoso · Licenciatura en Sistemas",
+    inicio: "Máximo Retamoso, inicio",
+    navegacion: "Navegación principal",
+    saltar: "Ir al contenido",
+    cambiarIdioma: "Cambiar a inglés",
+    modoOscuro: "Modo oscuro",
+    proyectos: "Proyectos",
+    verProyectos: "Ver proyectos",
+    formacion: "Formación",
+    conocimientos: "Conocimientos",
+    contacto: "Contacto",
+    abrirDemo: "Abrir demo",
+    codigoFuente: "Código",
+    verCodigo: "Ver código",
+    tecnologias: "Tecnologías",
+    retrato: "Retrato de Máximo Retamoso",
+    presentacion: [
+      "Soy estudiante avanzado de la Licenciatura en Sistemas en la Universidad Nacional de Entre Ríos.",
+      "Me interesa el desarrollo de software y cómo se construye un sistema de punta a punta. Me gusta entender el problema, relevar requerimientos, documentar las decisiones y llevar la solución a la práctica.",
+      "Acá podés ver mis proyectos principales.",
+    ],
+    gim: {
+      categoria: "Programación IV · UNER",
+      nombre: "Gestión de Incidencias Municipales",
+      descripcion: "Aplicación web para registrar, asignar y resolver incidencias. Incluye permisos por rol, historial y reportes en PDF.",
+      captura: "Panel de incidencias con resumen por estado, prioridad y área",
+    },
+    rutas: {
+      categoria: "Programación II · UNER",
+      nombre: "Rutas S.A.",
+      descripcion: "Cartelera pública de viajes y gestión privada de recorridos, vehículos y choferes.",
+      captura: "Cartelera de Rutas S.A. con filtros y listado de próximas salidas",
+    },
+    estructuras: {
+      nombre: "Estructuras de datos",
+      descripcion: "Implementaciones de árboles binarios, colas de prioridad y heaps.",
+    },
+    estudios: [
+      ["Licenciatura en Sistemas", "Universidad Nacional de Entre Ríos · En curso desde 2023"],
+      ["Programador de Sistemas", "Título intermedio · Universidad Nacional de Entre Ríos · 2023–2026"],
+      ["Diseño Web", "Curso en la Universidad Tecnológica Nacional"],
+      ["Bachiller en Ciencias Sociales y Humanidades", "Instituto San José Adoratrices · 2017–2022"],
+    ],
+    habilidades: [
+      ["Web", "HTML, CSS, JavaScript, React, Bootstrap"],
+      ["Backend y datos", "Node.js, Express, APIs REST, SQL y PostgreSQL"],
+      ["Programación", "Java, Python y patrones de diseño"],
+    ],
+  },
+  en: {
+    codigo: "en",
+    titulo: "Máximo Retamoso · Information Systems",
+    inicio: "Máximo Retamoso, home",
+    navegacion: "Main navigation",
+    saltar: "Skip to content",
+    cambiarIdioma: "Switch to Spanish",
+    modoOscuro: "Dark mode",
+    proyectos: "Projects",
+    verProyectos: "View projects",
+    formacion: "Education",
+    conocimientos: "Skills",
+    contacto: "Contact",
+    abrirDemo: "Open demo",
+    codigoFuente: "Source code",
+    verCodigo: "View source",
+    tecnologias: "Technologies",
+    retrato: "Portrait of Máximo Retamoso",
+    presentacion: [
+      "I’m in the later stages of a degree in Information Systems at Universidad Nacional de Entre Ríos.",
+      "I’m interested in software development and how systems are built end to end. I enjoy understanding the problem, gathering requirements, documenting decisions, and putting the solution into practice.",
+      "You can explore my main projects below.",
+    ],
+    gim: {
+      categoria: "Programming IV · UNER",
+      nombre: "Municipal Incident Management",
+      descripcion: "A web app for reporting, assigning, and resolving incidents. It includes role-based permissions, incident history, and PDF reports.",
+      captura: "Incident dashboard with summaries by status, priority, and department",
+    },
+    rutas: {
+      categoria: "Programming II · UNER",
+      nombre: "Rutas S.A.",
+      descripcion: "A public departures board and a restricted workspace for managing routes, vehicles, and drivers.",
+      captura: "The Rutas S.A. departures board with filters and upcoming trips",
+    },
+    estructuras: {
+      nombre: "Data structures",
+      descripcion: "Implementations of binary trees, priority queues, and heaps.",
+    },
+    estudios: [
+      ["Degree in Information Systems", "Universidad Nacional de Entre Ríos · 2023–present"],
+      ["Systems Programmer", "Intermediate qualification · Universidad Nacional de Entre Ríos · 2023–2026"],
+      ["Web Design", "Course at Universidad Tecnológica Nacional"],
+      ["High School Diploma in Social Sciences and Humanities", "Instituto San José Adoratrices · 2017–2022"],
+    ],
+    habilidades: [
+      ["Web", "HTML, CSS, JavaScript, React, Bootstrap"],
+      ["Backend and data", "Node.js, Express, REST APIs, SQL and PostgreSQL"],
+      ["Programming", "Java, Python, and design patterns"],
+    ],
+  },
+};
