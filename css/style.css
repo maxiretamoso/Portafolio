@@ -9,6 +9,8 @@
   --button-ink: #fff;
   --code-text: #235a43;
   --code-bracket: #825319;
+  --portrait-filter: saturate(.72) contrast(.96) brightness(1.13);
+  --portrait-opacity: .86;
   --sans: Barlow, system-ui, sans-serif;
 }
 
@@ -24,6 +26,8 @@
     --button-ink: #20272a;
     --code-text: #a7d7b4;
     --code-bracket: #e2be83;
+    --portrait-filter: none;
+    --portrait-opacity: 1;
   }
 }
 
@@ -38,6 +42,8 @@
   --button-ink: #20272a;
   --code-text: #a7d7b4;
   --code-bracket: #e2be83;
+  --portrait-filter: none;
+  --portrait-opacity: 1;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -82,8 +88,8 @@ h3 { font: 600 1.38rem/1.24 var(--sans); letter-spacing: -0.029em; }
 .intro { max-width: 590px; color: var(--code-text); font-size: clamp(1.05rem, 2.1vw, 1.2rem); }
 .intro p + p { margin-top: .6rem; }
 .intro-bracket { color: var(--code-bracket); font: 700 1em Consolas, ui-monospace, monospace; padding-inline: .18em; }
-.portrait { position: relative; padding: 9px; border: 1px solid var(--line); }
-.portrait img { aspect-ratio: 1 / 1.02; width: 100%; height: auto; object-fit: cover; object-position: 50% 39%; }
+.portrait { position: relative; padding: 9px; border: 1px solid var(--line); background: var(--panel); }
+.portrait img { width: 100%; height: auto; filter: var(--portrait-filter); opacity: var(--portrait-opacity); }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.7rem 1.2rem; }
 .hero .actions { margin-top: 28px; }
 .button { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; padding: 0.6rem 1rem; border: 1px solid var(--accent); background: var(--accent); color: var(--button-ink); font: .9rem/1.2 var(--sans); font-weight: 650; text-decoration: none; }
@@ -135,7 +141,8 @@ h3 { font: 600 1.38rem/1.24 var(--sans); letter-spacing: -0.029em; }
   .hero-copy, .hero .role, .portrait-stage { animation: aparecer 380ms ease-out both; }
   .hero-copy .role { animation: none; }
   .portrait-stage { animation-delay: 65ms; perspective: 750px; }
-  .portrait { transition: transform 170ms ease-out, box-shadow 260ms ease; }
+  .portrait { transition: transform 170ms ease-out, box-shadow 260ms ease, background-color 240ms ease, border-color 240ms ease; }
+  .portrait img { transition: filter 240ms ease, opacity 240ms ease; }
   .project-image { transition: transform 320ms ease; }
   .arrow { transition: transform 180ms ease; }
   .text-link:focus-visible .arrow, .button:focus-visible .arrow { transform: translate(2px, -2px); }
