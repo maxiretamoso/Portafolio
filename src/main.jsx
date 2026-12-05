@@ -1,6 +1,4 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
-import "@fontsource-variable/newsreader";
-import "@fontsource-variable/instrument-sans";
 import "../css/style.css";
 import App from "./App.jsx";
 

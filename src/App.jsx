@@ -1,26 +1,6 @@
 import Retrato from "./components/Retrato.jsx";
 import Tema from "./components/Tema.jsx";
-
-const enlaces = {
-  github: "https://github.com/maxiretamoso",
-  linkedin: "https://www.linkedin.com/in/maximoretamoso",
-  correo: "maxiretamosotrotta@gmail.com",
-  gim: "https://gestion-incidencias-municipales.vercel.app/#/demo",
-  codigoGim: "https://github.com/maxiretamoso/TFI_P4",
-  codigoEstructuras: "https://github.com/maxiretamoso/EDD_TP/tree/main/TP_4",
-};
-
-const formacion = [
-  ["Licenciatura en Sistemas", "Universidad Nacional de Entre Ríos · En curso desde 2023"],
-  ["Programador de Sistemas", "Título intermedio · Universidad Nacional de Entre Ríos · 2023–2026"],
-  ["Diseño Web", "Curso en la Universidad Tecnológica Nacional"],
-];
-
-const conocimientos = [
-  ["Web", "HTML, CSS, JavaScript, React, Bootstrap"],
-  ["Backend y datos", "Node.js, Express, APIs REST, SQL y PostgreSQL"],
-  ["Programación", "Java, Python y patrones de diseño"],
-];
+import { enlaces, formacion, conocimientos } from "./contenido.js";
 
 function Flecha({ children = "↗" }) {
   return <span className="arrow" aria-hidden="true">{children}</span>;
@@ -51,7 +31,7 @@ function Presentacion() {
     <section className="hero wrap" aria-labelledby="nombre">
       <div className="hero-copy">
         <p className="role">Licenciatura en Sistemas</p>
-        <h1 id="nombre">Máximo<br />Retamoso<span>.</span></h1>
+        <h1 id="nombre">Máximo<br />Retamoso</h1>
         <p className="intro">Estudio en la Universidad Nacional de Entre Ríos. En mis proyectos académicos desarrollo aplicaciones web con JavaScript, APIs REST y PostgreSQL.</p>
         <div className="actions">
           <a className="button" href="#proyectos">Ver proyectos <Flecha>↓</Flecha></a>
