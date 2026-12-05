@@ -67,6 +67,15 @@ function Proyectos() {
         </div>
       </article>
       <article className="project">
+        <p className="category">Java · Spring Boot · PostgreSQL</p>
+        <h3>Rutas S.A.</h3>
+        <p>Cartelera pública de viajes y gestión privada de recorridos, vehículos y choferes.</p>
+        <div className="actions">
+          <EnlaceExterno href={enlaces.rutas}>Abrir demo</EnlaceExterno>
+          <EnlaceExterno href={enlaces.codigoRutas}>Código</EnlaceExterno>
+        </div>
+      </article>
+      <article className="project">
         <p className="category">Python</p>
         <h3>Estructuras de datos</h3>
         <p>Implementaciones de árboles binarios, colas de prioridad y heaps.</p>
