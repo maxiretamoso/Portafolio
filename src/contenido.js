@@ -6,7 +6,7 @@ export const enlaces = {
   telefonoVisible: "+54 9 351 3325621",
   gim: "https://gestion-incidencias-municipales.vercel.app/#/demo",
   codigoGim: "https://github.com/maxiretamoso/GIM",
-  rutas: "https://rutas-web-7i90.onrender.com/",
+  rutas: "https://rutas-sa-cartelera.vercel.app/",
   codigoRutas: "https://github.com/maxiretamoso/rutas-web",
   codigoEstructuras: "https://github.com/maxiretamoso/EDD_TP/tree/main/TP_4",
 };
@@ -55,7 +55,7 @@ export const idiomas = {
     },
     estudios: [
       ["Licenciatura en Sistemas", "Universidad Nacional de Entre Ríos · En curso desde 2023"],
-      ["Programador de Sistemas", "Título intermedio · Universidad Nacional de Entre Ríos · 2023–2026"],
+      ["Programador de Sistemas", "Universidad Nacional de Entre Ríos · 2023–2026"],
       ["Técnico en Computación", "Universidad Nacional de Entre Ríos · 2023–2025"],
       ["Diseño Web", "Curso en la Universidad Tecnológica Nacional"],
       ["Bachiller en Ciencias Sociales y Humanidades", "Instituto San José Adoratrices · 2017–2022"],
@@ -63,7 +63,7 @@ export const idiomas = {
     habilidades: [
       ["Lenguajes y web", "Java, Python, JavaScript, TypeScript, SQL, HTML y CSS."],
       ["Frameworks y librerías", "React, Bootstrap, Express.js, Spring Boot y Thymeleaf. Prácticas con NestJS."],
-      ["Bases de datos", "PostgreSQL, modelado relacional, normalización, vistas, índices y transacciones. Prácticas con MongoDB, Cassandra y Neo4j."],
+      ["Bases de datos", "PostgreSQL, modelado relacional, normalización, vistas, índices y transacciones."],
       ["Análisis y documentación", "Relevamiento y especificación de requerimientos funcionales y no funcionales. UML (casos de uso, clases, secuencia y actividades), C4 y OpenAPI."],
       ["Diseño de software", "Arquitectura en capas, APIs REST, patrones de diseño, prototipado y diagramación con Figma, Miro y Lucidchart."],
       ["Pruebas y despliegue", "Pruebas unitarias y de integración, Git y GitHub, Node.js, Vite, Docker y despliegue en Vercel y Render."],
@@ -112,7 +112,7 @@ export const idiomas = {
     },
     estudios: [
       ["Degree in Information Systems", "Universidad Nacional de Entre Ríos · 2023–present"],
-      ["Systems Programmer", "Intermediate qualification · Universidad Nacional de Entre Ríos · 2023–2026"],
+      ["Systems Programmer", "Universidad Nacional de Entre Ríos · 2023–2026"],
       ["Computer Technician", "Universidad Nacional de Entre Ríos · 2023–2025"],
       ["Web Design", "Course at Universidad Tecnológica Nacional"],
       ["High School Diploma in Social Sciences and Humanities", "Instituto San José Adoratrices · 2017–2022"],
@@ -120,7 +120,7 @@ export const idiomas = {
     habilidades: [
       ["Languages and web", "Java, Python, JavaScript, TypeScript, SQL, HTML, and CSS."],
       ["Frameworks and libraries", "React, Bootstrap, Express.js, Spring Boot, and Thymeleaf. Coursework with NestJS."],
-      ["Databases", "PostgreSQL, relational modeling, normalization, views, indexes, and transactions. Coursework with MongoDB, Cassandra, and Neo4j."],
+      ["Databases", "PostgreSQL, relational modeling, normalization, views, indexes, and transactions."],
       ["Analysis and documentation", "Eliciting and specifying functional and non-functional requirements. UML (use case, class, sequence, and activity diagrams), C4, and OpenAPI."],
       ["Software design", "Layered architecture, REST APIs, design patterns, prototyping, and diagramming with Figma, Miro, and Lucidchart."],
       ["Testing and deployment", "Unit and integration tests, Git and GitHub, Node.js, Vite, Docker, and deployment on Vercel and Render."],
