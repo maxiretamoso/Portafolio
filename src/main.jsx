@@ -8,3 +8,6 @@ if (root.firstElementChild) {
 } else {
   createRoot(root).render(<App />);
 }
+import "@fontsource/barlow/latin-400.css";
+import "@fontsource/barlow/latin-600.css";
+import "@fontsource/barlow/latin-700.css";

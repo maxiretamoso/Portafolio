@@ -14,7 +14,7 @@ function Encabezado() {
   return (
     <header className="site-header">
       <div className="wrap header-inner">
-        <a className="wordmark" href="#inicio" aria-label="Máximo Retamoso, inicio">MR<span>.</span></a>
+        <a className="wordmark" href="#inicio" aria-label="Máximo Retamoso, inicio"><span aria-hidden="true" /></a>
         <nav aria-label="Navegación principal">
           <a href="#proyectos">Proyectos</a>
           <a href="#formacion">Formación</a>
@@ -30,9 +30,9 @@ function Presentacion() {
   return (
     <section className="hero wrap" aria-labelledby="nombre">
       <div className="hero-copy">
-        <p className="role">Licenciatura en Sistemas</p>
+        <p className="role">Desarrollador<span aria-hidden="true">_</span></p>
         <h1 id="nombre">Máximo<br />Retamoso</h1>
-        <p className="intro">Estudio en la Universidad Nacional de Entre Ríos. En mis proyectos académicos desarrollo aplicaciones web con JavaScript, APIs REST y PostgreSQL.</p>
+        <p className="intro">Soy estudiante avanzado de la Licenciatura en Sistemas en la Universidad Nacional de Entre Ríos. Vivo en Concordia, Entre Ríos, y me interesa el desarrollo de software. Acá podés ver mis proyectos.</p>
         <div className="actions">
           <a className="button" href="#proyectos">Ver proyectos <Flecha>↓</Flecha></a>
           <EnlaceExterno href={enlaces.github}>GitHub</EnlaceExterno>
@@ -105,7 +105,10 @@ function Contacto() {
       <div className="wrap footer-inner">
         <div>
           <h2>Contacto</h2>
-          <a className="email" href={`mailto:${enlaces.correo}`}>{enlaces.correo}</a>
+          <div className="contact-details">
+            <a href={`mailto:${enlaces.correo}`}>{enlaces.correo}</a>
+            <a href={`tel:${enlaces.telefono}`}>{enlaces.telefonoVisible}</a>
+          </div>
         </div>
         <ul>
           <li><EnlaceExterno href={enlaces.github}>GitHub</EnlaceExterno></li>
