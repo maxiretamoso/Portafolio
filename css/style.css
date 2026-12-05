@@ -55,7 +55,7 @@ nav a:hover, .text-link:hover { color: var(--accent); }
 .theme-button { display: inline-grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
 .theme-button[hidden] { display: none; }
 .theme-icon { display: block; width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 298px); align-items: center; gap: clamp(36px, 8vw, 112px); padding-block: 84px 94px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(175px, 224px); align-items: center; gap: clamp(36px, 8vw, 112px); padding-block: 84px 94px; }
 .role span { margin-inline-start: .15em; }
 .role, .category { color: var(--accent); font-size: 0.875rem; font-weight: 650; }
 h1, h2, h3 { margin: 0; }
@@ -129,7 +129,7 @@ h3 { font: 600 1.38rem/1.24 var(--sans); letter-spacing: -0.029em; }
 
 @media (max-width: 800px) {
   .wrap { width: calc(100% - 48px); }
-  .hero { gap: 28px; grid-template-columns: minmax(0, 1fr) minmax(150px, 29%); padding-block: 65px; }
+  .hero { gap: 28px; grid-template-columns: minmax(0, 1fr) clamp(126px, 25vw, 182px); padding-block: 65px; }
   h1 { font-size: clamp(2.8rem, 7.7vw, 4.6rem); }
   .featured { grid-template-columns: 1fr; gap: 0; }
   .featured-body { padding: 24px; }
@@ -145,7 +145,7 @@ h3 { font: 600 1.38rem/1.24 var(--sans); letter-spacing: -0.029em; }
   nav { gap: 0.7rem; }
   nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.77rem; }
   .theme-button { width: 34px; height: 34px; flex-shrink: 0; }
-  .hero { grid-template-columns: minmax(0, 1fr) clamp(76px, 21vw, 104px); gap: 10px 12px; padding-block: 34px 40px; }
+  .hero { grid-template-columns: minmax(0, 1fr) clamp(62px, 18vw, 84px); gap: 10px 12px; padding-block: 34px 40px; }
   .hero-copy { display: contents; }
   .hero .role { grid-column: 1 / -1; grid-row: 1; }
   .hero h1 { grid-column: 1; grid-row: 2; font-size: clamp(2.25rem, 9.4vw, 3.3rem); margin: 0; }
