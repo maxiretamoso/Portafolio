@@ -29,9 +29,9 @@ export const idiomas = {
     codigoFuente: "Código",
     verCodigo: "Ver código",
     tecnologias: "Tecnologías",
-    retrato: "Retrato pixelado de Máximo Retamoso",
+    retrato: "Avatar pixelado de Máximo Retamoso",
     presentacion: [
-      "Soy estudiante avanzado de la Licenciatura en Sistemas en la Universidad Nacional de Entre Ríos.",
+      "Soy estudiante de la Licenciatura en Sistemas en la Universidad Nacional de Entre Ríos.",
       "Me interesa el desarrollo de software y cómo se construye un sistema de punta a punta. Me gusta entender el problema, relevar requerimientos, documentar las decisiones y llevar la solución a la práctica.",
       "Acá podés ver mis proyectos principales.",
     ],
@@ -80,9 +80,9 @@ export const idiomas = {
     codigoFuente: "Source code",
     verCodigo: "View source",
     tecnologias: "Technologies",
-    retrato: "Pixel portrait of Máximo Retamoso",
+    retrato: "Pixel avatar of Máximo Retamoso",
     presentacion: [
-      "I’m in the later stages of a degree in Information Systems at Universidad Nacional de Entre Ríos.",
+      "I’m studying Information Systems at Universidad Nacional de Entre Ríos.",
       "I’m interested in software development and how systems are built end to end. I enjoy understanding the problem, gathering requirements, documenting decisions, and putting the solution into practice.",
       "You can explore my main projects below.",
     ],

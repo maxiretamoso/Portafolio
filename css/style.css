@@ -7,8 +7,9 @@
   --panel: #e9eded;
   --accent: #31484c;
   --button-ink: #fff;
-  --code-text: #235a43;
+  --code-text: #076e3e;
   --code-bracket: #825319;
+  --github-border: #30484b;
   --portrait-filter: saturate(.72) contrast(.96) brightness(1.13);
   --portrait-opacity: .86;
   --sans: Barlow, system-ui, sans-serif;
@@ -24,8 +25,9 @@
     --panel: #242b2e;
     --accent: #d0dedf;
     --button-ink: #20272a;
-    --code-text: #a7d7b4;
+    --code-text: #80e0a0;
     --code-bracket: #e2be83;
+    --github-border: #637878;
     --portrait-filter: none;
     --portrait-opacity: 1;
   }
@@ -40,8 +42,9 @@
   --panel: #242b2e;
   --accent: #d0dedf;
   --button-ink: #20272a;
-  --code-text: #a7d7b4;
+  --code-text: #80e0a0;
   --code-bracket: #e2be83;
+  --github-border: #637878;
   --portrait-filter: none;
   --portrait-opacity: 1;
 }
@@ -78,7 +81,7 @@ nav a:hover, .text-link:hover { color: var(--accent); }
 .theme-button[hidden] { display: none; }
 .theme-icon { display: block; width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
 .theme-button[aria-pressed="true"] .theme-icon { transform: rotate(180deg); }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(175px, 224px); align-items: center; gap: clamp(36px, 8vw, 112px); padding-block: 84px 94px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(184px, 23vw, 260px); align-items: center; gap: clamp(36px, 8vw, 112px); padding-block: 84px 94px; }
 .role { font-family: Consolas, ui-monospace, monospace; }
 .role, .category { color: var(--accent); font-size: 0.875rem; font-weight: 650; }
 h1, h2, h3 { margin: 0; }
@@ -100,6 +103,8 @@ h3 { font: 600 1.38rem/1.24 var(--sans); letter-spacing: -0.029em; }
 .arrow { display: inline-block; }
 .social-link { align-items: center; gap: .44rem; }
 .social-link svg { color: var(--accent); flex-shrink: 0; }
+.social-link--github { min-height: 44px; padding: .55rem .85rem; border: 1px solid var(--github-border); border-radius: 4px; }
+.social-link--github:hover { background: var(--panel); }
 #proyectos, #formacion, #contacto { scroll-margin-top: 20px; }
 .section, .site-footer { border-top: 1px solid var(--line); }
 .section { padding-block: 48px 65px; }
@@ -132,7 +137,7 @@ h3 { font: 600 1.38rem/1.24 var(--sans); letter-spacing: -0.029em; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  body, .featured, .language-button, .theme-button, .button {
+  body, .featured, .language-button, .theme-button, .button, .social-link--github {
     transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
   }
   nav a::after, .language-button::before, .theme-icon { transition: transform 220ms ease; }
@@ -142,7 +147,10 @@ h3 { font: 600 1.38rem/1.24 var(--sans); letter-spacing: -0.029em; }
   .hero-copy .role { animation: none; }
   .portrait-stage { animation-delay: 65ms; perspective: 750px; }
   .portrait { transition: transform 170ms ease-out, box-shadow 260ms ease, background-color 240ms ease, border-color 240ms ease; }
-  .portrait img { transition: filter 240ms ease, opacity 240ms ease; }
+  .portrait img {
+    animation: revelar-avatar 380ms steps(6, end) 110ms both;
+    transition: filter 240ms ease, opacity 240ms ease;
+  }
   .project-image { transition: transform 320ms ease; }
   .arrow { transition: transform 180ms ease; }
   .text-link:focus-visible .arrow, .button:focus-visible .arrow { transform: translate(2px, -2px); }
@@ -150,6 +158,11 @@ h3 { font: 600 1.38rem/1.24 var(--sans); letter-spacing: -0.029em; }
   @keyframes aparecer {
     from { opacity: 0.75; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes revelar-avatar {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
   }
 }
 
@@ -164,7 +177,7 @@ h3 { font: 600 1.38rem/1.24 var(--sans); letter-spacing: -0.029em; }
 
 @media (max-width: 800px) {
   .wrap { width: calc(100% - 48px); }
-  .hero { gap: 28px; grid-template-columns: minmax(0, 1fr) clamp(126px, 25vw, 182px); padding-block: 65px; }
+  .hero { gap: 28px; grid-template-columns: minmax(0, 1fr) clamp(134px, 26vw, 200px); padding-block: 65px; }
   h1 { font-size: clamp(2.8rem, 7.7vw, 4.6rem); }
   .featured { grid-template-columns: 1fr; gap: 0; }
   .featured-body { padding: 24px; }
@@ -181,7 +194,7 @@ h3 { font: 600 1.38rem/1.24 var(--sans); letter-spacing: -0.029em; }
   nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.77rem; }
   .header-controls { grid-column: 3; grid-row: 1; }
   .theme-button { width: 34px; height: 34px; flex-shrink: 0; }
-  .hero { grid-template-columns: minmax(0, 1fr) clamp(62px, 18vw, 84px); gap: 10px 12px; padding-block: 34px 40px; }
+  .hero { grid-template-columns: minmax(0, 1fr) clamp(68px, 22vw, 100px); gap: 10px 12px; padding-block: 34px 40px; }
   .hero-copy { display: contents; }
   .hero .role { grid-column: 1 / -1; grid-row: 1; }
   .hero h1 { grid-column: 1; grid-row: 2; font-size: clamp(2.25rem, 9.4vw, 3.3rem); margin: 0; }
