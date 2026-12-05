@@ -5,14 +5,14 @@ const enlaces = {
   github: "https://github.com/maxiretamoso",
   linkedin: "https://www.linkedin.com/in/maximoretamoso",
   correo: "maxiretamosotrotta@gmail.com",
-  gim: "https://gestion-incidencias-municipales.vercel.app/",
+  gim: "https://gestion-incidencias-municipales.vercel.app/#/demo",
   codigoGim: "https://github.com/maxiretamoso/TFI_P4",
   codigoEstructuras: "https://github.com/maxiretamoso/EDD_TP/tree/main/TP_4",
 };
 
 const formacion = [
   ["Licenciatura en Sistemas", "Universidad Nacional de Entre Ríos · En curso desde 2023"],
-  ["Programador de Sistemas", "Universidad Nacional de Entre Ríos · 2023–2026"],
+  ["Programador de Sistemas", "Título intermedio · Universidad Nacional de Entre Ríos · 2023–2026"],
   ["Diseño Web", "Curso en la Universidad Tecnológica Nacional"],
 ];
 
@@ -50,9 +50,9 @@ function Presentacion() {
   return (
     <section className="hero wrap" aria-labelledby="nombre">
       <div className="hero-copy">
-        <p className="role">Programador de Sistemas</p>
+        <p className="role">Licenciatura en Sistemas</p>
         <h1 id="nombre">Máximo<br />Retamoso<span>.</span></h1>
-        <p className="intro">Estudio la Licenciatura en Sistemas en la UNER. Desarrollo aplicaciones web y me interesa cómo se conectan la interfaz, la API y la base de datos.</p>
+        <p className="intro">Estudio en la Universidad Nacional de Entre Ríos. En mis proyectos académicos desarrollo aplicaciones web con JavaScript, APIs REST y PostgreSQL.</p>
         <div className="actions">
           <a className="button" href="#proyectos">Ver proyectos <Flecha>↓</Flecha></a>
           <EnlaceExterno href={enlaces.github}>GitHub</EnlaceExterno>

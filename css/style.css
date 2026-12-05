@@ -56,16 +56,15 @@ nav a:hover, .text-link:hover { color: var(--accent); }
 .theme-button { display: inline-grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
 .theme-button[hidden] { display: none; }
 .theme-icon { display: block; width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 345px); align-items: center; gap: clamp(40px, 10vw, 140px); padding-block: 84px 94px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 298px); align-items: center; gap: clamp(36px, 8vw, 112px); padding-block: 84px 94px; }
 .role, .category { color: var(--accent); font-size: 0.875rem; font-weight: 650; }
 h1, h2, h3 { margin: 0; }
 h1 { font: 400 clamp(4.1rem, 9vw, 8.25rem)/0.9 var(--serif); letter-spacing: -0.063em; margin-block: 13px 25px; }
 h2 { font: 400 clamp(2.3rem, 4vw, 3.75rem)/1.08 var(--serif); letter-spacing: -0.055em; }
 h3 { font: 400 1.8rem/1.18 var(--serif); letter-spacing: -0.037em; }
 .intro { max-width: 460px; color: var(--muted); font-size: clamp(1.05rem, 2.1vw, 1.2rem); }
-.portrait { position: relative; padding: 14px 14px 0; border: 1px solid var(--line); }
-.portrait img { aspect-ratio: 1 / 1.04; width: 100%; height: auto; object-fit: cover; object-position: 50% 40%; }
-figcaption { padding-block: 10px 12px; font-size: 0.83rem; text-align: center; color: var(--muted); }
+.portrait { position: relative; padding: 9px; border: 1px solid var(--line); }
+.portrait img { aspect-ratio: 1 / 1.02; width: 100%; height: auto; object-fit: cover; object-position: 50% 39%; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.7rem 1.2rem; }
 .hero .actions { margin-top: 28px; }
 .button { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; padding: 0.6rem 1rem; border: 1px solid var(--accent); background: var(--accent); color: var(--button-ink); font: .9rem/1.2 var(--sans); font-weight: 650; text-decoration: none; }
@@ -128,7 +127,7 @@ figcaption { padding-block: 10px 12px; font-size: 0.83rem; text-align: center; c
 
 @media (max-width: 800px) {
   .wrap { width: calc(100% - 48px); }
-  .hero { gap: 36px; grid-template-columns: minmax(0, 1fr) minmax(190px, 33%); padding-block: 65px; }
+  .hero { gap: 28px; grid-template-columns: minmax(0, 1fr) minmax(150px, 29%); padding-block: 65px; }
   h1 { font-size: clamp(3.3rem, 9vw, 5rem); }
   .featured { grid-template-columns: 1fr; gap: 0; }
   .featured-body { padding: 24px; }
@@ -143,8 +142,14 @@ figcaption { padding-block: 10px 12px; font-size: 0.83rem; text-align: center; c
   nav { gap: 0.7rem; }
   nav a { font-size: 0.77rem; }
   .theme-button { width: 34px; height: 34px; flex-shrink: 0; }
-  .hero { grid-template-columns: 1fr; gap: 29px; padding-block: 49px 56px; }
-  .portrait { width: min(260px, 100%); }
+  .hero { grid-template-columns: minmax(0, 1fr) clamp(84px, 26vw, 122px); gap: 12px 14px; padding-block: 38px 45px; }
+  .hero-copy { display: contents; }
+  .hero .role { grid-column: 1 / -1; grid-row: 1; }
+  .hero h1 { grid-column: 1; grid-row: 2; font-size: clamp(2.6rem, 11vw, 3.85rem); margin: 0; }
+  .portrait-stage { grid-column: 2; grid-row: 2; }
+  .portrait { padding: 4px; }
+  .hero .intro { grid-column: 1 / -1; grid-row: 3; }
+  .hero .actions { grid-column: 1 / -1; grid-row: 4; margin-top: 7px; }
   .section { padding-block: 38px 44px; }
   .project, .formation-grid { grid-template-columns: 1fr; }
   .project > a, .project > .actions { grid-column: 1; }

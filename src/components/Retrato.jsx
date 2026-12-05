@@ -22,7 +22,6 @@ export default function Retrato() {
     <div className="portrait-stage" onPointerMove={inclinar} onPointerLeave={centrar}>
       <figure className="portrait">
         <img src="./images/img1.jpg" width="651" height="619" alt="Retrato de Máximo Retamoso" fetchPriority="high" />
-        <figcaption>Concordia, Entre Ríos</figcaption>
       </figure>
     </div>
   );
