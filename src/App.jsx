@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import Retrato from "./components/Retrato.jsx";
 import Tema from "./components/Tema.jsx";
 import { enlaces, formacion, conocimientos } from "./contenido.js";
@@ -6,8 +7,14 @@ function Flecha({ children = "↗" }) {
   return <span className="arrow" aria-hidden="true">{children}</span>;
 }
 
-function EnlaceExterno({ href, children }) {
-  return <a className="text-link" href={href}>{children} <Flecha /></a>;
+function EnlaceExterno({ href, children, red }) {
+  const icono = red === "linkedin"
+    ? "M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2ZM8 19H5V9h3ZM6.5 7.4a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5.1c0-1.2-.3-2.1-1.5-2.1s-1.8.9-1.8 2.1V19H9.8V9h2.8v1.3c.5-.8 1.3-1.5 2.8-1.5 2.7 0 3.6 1.7 3.6 4.3Z"
+    : "M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.25.77-.54l-.02-2.1c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.64 1.22 3.28.94.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.63 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.55.23 2.7.12 2.98.72.79 1.15 1.8 1.15 3.03 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.08c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z";
+  return <a className={red ? "text-link social-link" : "text-link"} href={href}>
+    {red && <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d={icono} /></svg>}
+    {children}{!red && <Flecha />}
+  </a>;
 }
 
 function Encabezado() {
@@ -32,10 +39,10 @@ function Presentacion() {
       <div className="hero-copy">
         <p className="role">Desarrollador<span aria-hidden="true">_</span></p>
         <h1 id="nombre">Máximo<br />Retamoso</h1>
-        <p className="intro">Soy estudiante avanzado de la Licenciatura en Sistemas en la Universidad Nacional de Entre Ríos. Vivo en Concordia, Entre Ríos, y me interesa el desarrollo de software. Acá podés ver mis proyectos.</p>
+        <p className="intro">Soy estudiante avanzado de la Licenciatura en Sistemas en la Universidad Nacional de Entre Ríos y me interesa el desarrollo de software. Acá podés ver mis proyectos.</p>
         <div className="actions">
           <a className="button" href="#proyectos">Ver proyectos <Flecha>↓</Flecha></a>
-          <EnlaceExterno href={enlaces.github}>GitHub</EnlaceExterno>
+          <EnlaceExterno href={enlaces.github} red="github">GitHub</EnlaceExterno>
         </div>
       </div>
       <Retrato />
@@ -44,8 +51,20 @@ function Presentacion() {
 }
 
 function Proyectos() {
+  const seccion = useRef(null);
+  useEffect(() => {
+    if (!window.IntersectionObserver || !window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.filter((entrada) => entrada.isIntersecting).forEach(({ target }) => {
+        target.classList.add("proyecto-en-vista");
+        observador.unobserve(target);
+      });
+    }, { threshold: 0.14 });
+    seccion.current.querySelectorAll("article").forEach((articulo) => observador.observe(articulo));
+    return () => observador.disconnect();
+  }, []);
   return (
-    <section className="section wrap" id="proyectos" aria-labelledby="titulo-proyectos">
+    <section className="section wrap" id="proyectos" aria-labelledby="titulo-proyectos" ref={seccion}>
       <div className="section-heading"><h2 id="titulo-proyectos">Proyectos</h2></div>
       <article className="featured">
         <div className="featured-body">
@@ -120,8 +139,8 @@ function Contacto() {
           </div>
         </div>
         <ul>
-          <li><EnlaceExterno href={enlaces.github}>GitHub</EnlaceExterno></li>
-          <li><EnlaceExterno href={enlaces.linkedin}>LinkedIn</EnlaceExterno></li>
+          <li><EnlaceExterno href={enlaces.github} red="github">GitHub</EnlaceExterno></li>
+          <li><EnlaceExterno href={enlaces.linkedin} red="linkedin">LinkedIn</EnlaceExterno></li>
         </ul>
       </div>
     </footer>

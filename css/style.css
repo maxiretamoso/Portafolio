@@ -73,6 +73,9 @@ h3 { font: 600 1.38rem/1.24 var(--sans); letter-spacing: -0.029em; }
 .button-light:hover { background: var(--accent); color: var(--button-ink); }
 .text-link { display: inline-flex; gap: 0.3rem; align-items: baseline; padding-block: 0.15rem; border-bottom: 1px solid currentColor; font-size: 0.9rem; font-weight: 650; text-decoration: none; }
 .arrow { display: inline-block; }
+.social-link { align-items: center; gap: .44rem; }
+.social-link svg { color: var(--accent); flex-shrink: 0; }
+#proyectos, #formacion, #contacto { scroll-margin-top: 20px; }
 .section, .site-footer { border-top: 1px solid var(--line); }
 .section { padding-block: 48px 65px; }
 .section-heading { margin-bottom: 28px; }
@@ -103,6 +106,7 @@ h3 { font: 600 1.38rem/1.24 var(--sans); letter-spacing: -0.029em; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .proyecto-en-vista { animation: aparecer 430ms ease-out; }
   .hero-copy, .hero .role, .portrait-stage { animation: aparecer 380ms ease-out both; }
   .hero-copy .role { animation: none; }
   .portrait-stage { animation-delay: 65ms; perspective: 750px; }
