@@ -5,7 +5,7 @@ export const enlaces = {
   telefono: "+5493513325621",
   telefonoVisible: "+54 9 351 3325621",
   gim: "https://gestion-incidencias-municipales.vercel.app/#/demo",
-  codigoGim: "https://github.com/maxiretamoso/TFI_P4",
+  codigoGim: "https://github.com/maxiretamoso/GIM",
   rutas: "https://rutas-web-7i90.onrender.com/",
   codigoRutas: "https://github.com/maxiretamoso/rutas-web",
   codigoEstructuras: "https://github.com/maxiretamoso/EDD_TP/tree/main/TP_4",
