@@ -21,7 +21,7 @@ export default function Retrato({ alt }) {
   return (
     <div className="portrait-stage" onPointerMove={inclinar} onPointerLeave={centrar}>
       <figure className="portrait">
-        <img src="./images/img1.jpg" width="651" height="619" alt={alt} fetchPriority="high" />
+        <img src="./images/retrato-pixel.webp" width="768" height="768" alt={alt} fetchPriority="high" />
       </figure>
     </div>
   );
