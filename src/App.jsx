@@ -111,7 +111,7 @@ function Presentacion({ textos }) {
   );
 }
 
-function ProyectoDestacado({ proyecto, textos, captura, tecnologias, demo, codigo }) {
+function ProyectoDestacado({ proyecto, textos, captura, tecnologias, demo, codigo, demoGestion }) {
   return (
     <article className="featured">
       <div className="featured-body">
@@ -122,7 +122,8 @@ function ProyectoDestacado({ proyecto, textos, captura, tecnologias, demo, codig
           {tecnologias.map((tecnologia) => <li key={tecnologia}>{tecnologia}</li>)}
         </ul>
         <div className="actions">
-          <a className="button button-light" href={demo}>{textos.abrirDemo} <Flecha /></a>
+          <a className="button button-light" href={demo}>{demoGestion ? textos.verCartelera : textos.abrirDemo} <Flecha /></a>
+          {demoGestion && <EnlaceExterno href={demoGestion}>{textos.verDemoGestion}</EnlaceExterno>}
           <EnlaceExterno href={codigo}>{textos.codigoFuente}</EnlaceExterno>
         </div>
       </div>
@@ -153,7 +154,8 @@ function Proyectos({ textos }) {
       <ProyectoDestacado proyecto={textos.gim} textos={textos} captura="./images/incidencias-dashboard.png"
         tecnologias={["JavaScript", "Express", "PostgreSQL", "Bootstrap"]} demo={enlaces.gim} codigo={enlaces.codigoGim} />
       <ProyectoDestacado proyecto={textos.rutas} textos={textos} captura="./images/rutas-cartelera.png"
-        tecnologias={["Java", "Spring Boot", "PostgreSQL", "React"]} demo={enlaces.rutas} codigo={enlaces.codigoRutas} />
+        tecnologias={["Java", "Spring Boot", "PostgreSQL", "React"]} demo={enlaces.rutas}
+        demoGestion={enlaces.demoGestionRutas} codigo={enlaces.codigoRutas} />
       <article className="project">
         <p className="category">Python</p>
         <h3>{textos.estructuras.nombre}</h3>
