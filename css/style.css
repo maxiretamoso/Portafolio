@@ -249,9 +249,6 @@ nav a:is(:hover, :focus-visible),
   border-color: var(--control-hover-border);
 }
 .site-header nav a:is(:hover, :focus-visible) > span::after { transform: scaleX(1); }
-.featured:focus-within {
-  border-color: var(--accent);
-}
 .actions .text-link:is(:hover, :focus-visible) {
   background: var(--control-hover);
   box-shadow: 0 0 0 .28rem var(--control-hover);
@@ -262,18 +259,11 @@ nav a:is(:hover, :focus-visible),
 
 @media (prefers-reduced-motion: no-preference) {
   .site-header nav a > span::after { transition: transform 230ms cubic-bezier(.2,.7,.26,1); }
-  .featured, .project { transition: transform 260ms ease, border-color 220ms ease, box-shadow 260ms ease, background-color 240ms ease; }
+
   .actions :is(.button, .text-link) { transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease; }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .featured:hover, .project:hover {
-    border-color: var(--accent);
-    box-shadow: 0 10px 26px rgb(0 0 0 / 13%);
-  }
-}
-
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .featured:hover, .project:hover { transform: translateY(-2px) scale(1.014); }
+  .featured:hover, .project:hover { transform: scale(1.008); }
   .actions :is(.button, .text-link):hover { transform: translateY(-2px); }
 }
