@@ -32,7 +32,7 @@ function desplazarHasta(seccion) {
   const inicio = performance.now();
   function avanzar(ahora) {
     if (control.signal.aborted) return;
-    const avance = Math.min((ahora - inicio) / 440, 1);
+    const avance = Math.min((ahora - inicio) / 560, 1);
     const curva = avance * avance * (3 - 2 * avance);
     window.scrollTo({ top: origen + (destino - origen) * curva, behavior: "instant" });
     if (avance < 1) requestAnimationFrame(avanzar);
@@ -74,9 +74,9 @@ function Encabezado({ textos, idioma, cambiarIdioma, listo }) {
       <div className="wrap header-inner">
         <a className="wordmark" href="#inicio" aria-label={textos.inicio} onClick={navegarASeccion}><span aria-hidden="true" /></a>
         <nav aria-label={textos.navegacion}>
-          <a href="#proyectos" onClick={navegarASeccion}>{textos.proyectos}</a>
-          <a href="#formacion" onClick={navegarASeccion}>{textos.formacion}</a>
-          <a href="#contacto" onClick={navegarASeccion}>{textos.contacto}</a>
+          <a href="#proyectos" onClick={navegarASeccion}><span>{textos.proyectos}</span></a>
+          <a href="#formacion" onClick={navegarASeccion}><span>{textos.formacion}</span></a>
+          <a href="#contacto" onClick={navegarASeccion}><span>{textos.contacto}</span></a>
         </nav>
         <div className="header-controls" hidden={!listo}>
           <div className="language-switch" role="group" aria-label={textos.selectorIdioma} data-language={idioma}>
